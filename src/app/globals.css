@@ -1,0 +1,508 @@
+@import "tailwindcss";
+
+/* === VARIABLES CSS PERSONNALISÉES === */
+:root {
+  /* === TYPOGRAPHY === */
+  --font-sfpro: var(--font-sfpro);
+  --font-kronaone: var(--font-kronaone);
+  --font-inter: var(--font-inter);
+  --font-playfairdisplay: var(--font-playfair);
+  --font-play: var(--font-play);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* === COULEURS DE BASE === */
+  --background: #0b0a0b;
+  --foreground: #171717;
+
+  /* === COULEURS BOUTONS - BACKGROUNDS === */
+  --btn-main-bg: #713dff;
+  --btn-secondary-bg: #ffffff;
+  --btn-microshading-bg: #c96127;
+  --btn-candylips-bg: #e91e63;
+  --btn-rousseur-bg: #da992f;
+  --btn-eyeliner-bg: #3a8eff;
+  --btn-directionnel-bg: #ffffff;
+  --btn-carrousel-bg: #787878;
+  --btn-carrousel-play-bg: #626262;
+  --btn-video-player-bg: #ffffff;
+  --testimonial-bg-decorate: radial-gradient(
+    circle,
+    rgb(226, 249, 255) 0%,
+    rgba(244, 247, 254, 0) 100%
+  );
+  /* === COULEURS BOUTONS - BACKGROUNDS HOVER === */
+  --btn-main-bg-hover: #5120b3;
+  --btn-secondary-bg-hover: #e3e3e3;
+  --btn-microshading-bg-hover: #f4803e;
+  --btn-candylips-bg-hover: #ec427c;
+  --btn-rousseur-bg-hover: #a07b3d;
+  --btn-eyeliner-bg-hover: #3965a0;
+  --btn-directionnel-bg-hover: #e3e3e3;
+  --btn-carrousel-bg-hover: #626262;
+  --btn-carrousel-play-bg-hover: rgba(98, 98, 98, 0.304);
+  --btn-video-player-bg-hover: #e3e3e3;
+
+  /* === COULEURS BOUTONS - BORDERS === */
+  --btn-main-border: #5120b3;
+  --btn-secondary-border: #e3e3e3;
+  --btn-microshading-border: #f4803e;
+  --btn-candylips-border: #ec427c;
+  --btn-rousseur-border: #a07b3d;
+  --btn-eyeliner-border: #3965a0;
+  --btn-carrousel-play-border: #626262;
+
+  /* === SHADOWS === */
+  --shadow-main: 0px 0px 30px 0px rgba(139, 92, 246, 0.6);
+  --shadow-secondary: 0px 0px 20px 0px rgba(255, 255, 255, 0.6);
+  --shadow-microshading: 0px 0px 20px 0px rgba(201, 97, 39, 0.5);
+  --shadow-candylips: 0px 0px 20px 0px rgba(233, 30, 99, 0.5);
+  --shadow-rousseur: 0px 0px 20px 0px rgba(218, 153, 47, 0.5);
+  --shadow-eyeliner: 0px 0px 20px 0px rgba(58, 142, 255, 0.5);
+  --shadow-directionnel: 0px 0px 20px 0px rgba(255, 255, 255, 0.5);
+
+  /* Variables Netflix personnalisées */
+  --netflix-red: #ea3323;
+  --netflix-white: #fff;
+  --netflix-black: #0a0a0a;
+  --netflix-panel: rgb(38 38 38);
+  --netflix-secondary: rgb(0 0 0 / 0.75);
+  /* === TEXT SHADOWS === */
+  --text-shadow-main: 0px 0px 32px rgba(113, 61, 255, 0.4);
+  --text-shadow-secondary: 0px 0px 32px rgba(255, 255, 255, 0.4);
+  --text-shadow-microshading: 0px 0px 32px rgba(201, 97, 39, 0.4);
+  --text-shadow-candylips: 0px 0px 32px rgba(233, 30, 99, 0.4);
+  --text-shadow-rousseur: 0px 0px 32px rgba(218, 153, 47, 0.4);
+  --text-shadow-eyeliner: 0px 0px 32px rgba(58, 142, 255, 0.4);
+  --text-shadow-btn-white: 0px 0px 12px rgba(255, 255, 255, 0.25);
+  --text-shadow-btn-black: 0px 0px 10px rgba(0, 0, 0, 0.25);
+  --text-shadow-white-small: 0px 0px 8px rgba(255, 255, 255, 0.5);
+  --text-shadow-white-base: 0px 0px 12px rgba(255, 255, 255, 0.5);
+  --text-shadow-white-large: 0px 0px 24px rgba(255, 255, 255, 0.25);
+  --text-shadow-white-xl: 0px 0px 32px rgba(255, 255, 255, 0.4);
+  --text-shadow-black-base: 0px 0px 12px rgba(0, 0, 0, 0.5);
+  --text-shadow-black-large: 0px 0px 32px rgba(0, 0, 0, 0.5);
+
+  /* === COULEURS DE TEXTE === */
+  --text-white: #ffffff;
+  --text-black: #000000;
+  --text-description: #141414;
+  --text-main: var(--btn-main-bg);
+  --text-microshading: var(--btn-microshading-bg);
+  --text-candylips: var(--btn-candylips-bg);
+  --text-eyeliner: var(--btn-eyeliner-bg);
+  --text-rousseur: var(--btn-rousseur-bg);
+
+  /* === COULEURS DES ICONS === */
+  --icon-black-bg: #232325;
+  --icon-check-bg: #56b45d;
+
+  /* === COULEURS DES DECORATIONS === */
+  --howitsworks-glow-main: radial-gradient(
+    circle,
+    rgba(90, 11, 216, 0.3) 0%,
+    transparent 70%
+  );
+  --howitsworks-glow-microshading: radial-gradient(
+    circle,
+    rgba(225, 100, 33, 0.3) 0%,
+    transparent 70%
+  );
+  --howitsworks-glow-candylips: radial-gradient(
+    circle,
+    rgba(209, 87, 203, 0.3) 0%,
+    transparent 70%
+  );
+  --howitsworks-glow-rousseur: radial-gradient(
+    circle,
+    rgba(218, 153, 47, 0.3) 0%,
+    transparent 70%
+  );
+  --howitsworks-glow-eyeliner: radial-gradient(
+    circle,
+    rgba(108, 142, 186, 0.3) 0%,
+    transparent 70%
+  );
+  --howitsworks-glow-browlift: radial-gradient(
+    circle,
+    rgba(88, 32, 1, 0.3) 0%,
+    transparent 70%
+  );
+  --howitsworks-glow-rehaussement: radial-gradient(
+    circle,
+    rgba(203, 105, 70, 0.3) 0%,
+    transparent 70%
+  );
+}
+
+/* === MODE SOMBRE === */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0c0c0c;
+    --foreground: #ededed;
+  }
+}
+
+/* === CONFIGURATION TAILWIND V4 === */
+@theme {
+  /* === TYPOGRAPHY === */
+  --font-family-sfpro: var(--font-sfpro);
+  --font-family-inter: var(--font-inter);
+  --font-family-play: var(--font-play);
+  --font-family-krona-one: var(--font-krona-one);
+  --font-family-playfair-display: var(--font-playfair-display);
+  --font-family-sans: var(--font-sans);
+  --font-family-mono: var(--font-mono);
+
+  /* === COULEURS DE BASE === */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* Couleurs Netflix personnalisées pour Tailwind */
+  --color-netflix-red: var(--netflix-red);
+  --color-netflix-white: var(--netflix-white);
+  --color-netflix-black: var(--netflix-black);
+  --color-netflix-panel: var(--netflix-panel);
+  --color-netflix-secondary: var(--netflix-secondary);
+
+  /* === COULEURS BOUTONS - BACKGROUNDS === */
+  --color-btn-main: var(--btn-main-bg);
+  --color-btn-secondary: var(--btn-secondary-bg);
+  --color-btn-microshading: var(--btn-microshading-bg);
+  --color-btn-candylips: var(--btn-candylips-bg);
+  --color-btn-rousseur: var(--btn-rousseur-bg);
+  --color-btn-eyeliner: var(--btn-eyeliner-bg);
+  --color-btn-directionnel: var(--btn-directionnel-bg);
+  --color-btn-carrousel: var(--btn-carrousel-bg);
+  --color-btn-carrousel-play: var(--btn-carrousel-play-bg);
+  --color-btn-video-player: var(--btn-video-player-bg);
+
+  /* === COULEURS BOUTONS - BACKGROUNDS HOVER === */
+  --color-btn-main-hover: var(--btn-main-bg-hover);
+  --color-btn-secondary-hover: var(--btn-secondary-bg-hover);
+  --color-btn-microshading-hover: var(--btn-microshading-bg-hover);
+  --color-btn-candylips-hover: var(--btn-candylips-bg-hover);
+  --color-btn-rousseur-hover: var(--btn-rousseur-bg-hover);
+  --color-btn-eyeliner-hover: var(--btn-eyeliner-bg-hover);
+  --color-btn-directionnel-hover: var(--btn-directionnel-bg-hover);
+  --color-btn-carrousel-hover: var(--btn-carrousel-bg-hover);
+  --color-btn-carrousel-play-hover: var(--btn-carrousel-play-bg-hover);
+  --color-btn-video-player-hover: var(--btn-video-player-bg-hover);
+
+  /* === COULEURS BOUTONS - BORDERS === */
+  --color-border-main: var(--btn-main-border);
+  --color-border-secondary: var(--btn-secondary-border);
+  --color-border-microshading: var(--btn-microshading-border);
+  --color-border-candylips: var(--btn-candylips-border);
+  --color-border-rousseur: var(--btn-rousseur-border);
+  --color-border-eyeliner: var(--btn-eyeliner-border);
+  --color-border-carrousel-play: var(--btn-carrousel-play-border);
+
+  /* === BOX SHADOWS === */
+  --shadow-main: var(--shadow-main);
+  --shadow-secondary: var(--shadow-secondary);
+  --shadow-microshading: var(--shadow-microshading);
+  --shadow-candylips: var(--shadow-candylips);
+  --shadow-rousseur: var(--shadow-rousseur);
+  --shadow-eyeliner: var(--shadow-eyeliner);
+  --shadow-directionnel: var(--shadow-directionnel);
+
+  /* === COULEURS DE TEXTE === */
+  --color-text-white: var(--text-white);
+  --color-text-black: var(--text-black);
+  --color-text-description: var(--text-description);
+  --color-text-main: var(--text-main);
+  --color-text-microshading: var(--text-microshading);
+  --color-text-candylips: var(--text-candylips);
+  --color-text-eyeliner: var(--text-eyeliner);
+  --color-text-rousseur: var(--text-rousseur);
+
+  /* === COULEURS DES ICONS === */
+  --color-icon-black: var(--icon-black-bg);
+  --color-icon-check: var(--icon-check-bg);
+
+  /* === COULEURS DES DECORATIONS === */
+  --background-image-testimonial-bg-decorate: var(--testimonial-bg-decorate);
+  /* HowItsWorks - Arrière-plans */
+  --background-image-howitsworks-glow-main: var(--howitsworks-glow-main);
+  --background-image-howitsworks-glow-microshading: var(
+    --howitsworks-glow-microshading
+  );
+  --background-image-howitsworks-glow-candylips: var(
+    --howitsworks-glow-candylips
+  );
+  --background-image-howitsworks-glow-rousseur: var(
+    --howitsworks-glow-rousseur
+  );
+  --background-image-howitsworks-glow-browlift: var(
+    --howitsworks-glow-browlift
+  );
+  --background-image-howitsworks-glow-eyeliner: var(
+    --howitsworks-glow-eyeliner
+  );
+  --background-image-howitsworks-glow-rehaussement: var(
+    --howitsworks-glow-rehaussement
+  );
+
+  /* Animations personnalisées */
+  --animate-slide-up: slideUp 0.15s ease-out;
+
+  /* Breakpoints Media Chrome */
+  --breakpoint-xs: 384px;
+  --breakpoint-sm: 576px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1440px;
+}
+
+/* === CLASSES PERSONNALISÉES === */
+@layer utilities {
+  /* === POLICES === */
+  .font-sfpro {
+    font-family: var(--font-sfpro);
+  }
+
+  .font-inter {
+    font-family: var(--font-inter);
+  }
+
+  .font-play {
+    font-family: var(--font-play);
+  }
+
+  .font-playfair {
+    font-family: var(--font-playfair);
+  }
+
+  .font-kronaone {
+    font-family: var(--font-kronaone);
+  }
+
+  /* === TEXT SHADOWS PERSONNALISÉS === */
+  .text-shadow-main {
+    text-shadow: var(--text-shadow-main);
+  }
+
+  .text-shadow-secondary {
+    text-shadow: var(--text-shadow-secondary);
+  }
+
+  .text-shadow-microshading {
+    text-shadow: var(--text-shadow-microshading);
+  }
+
+  .text-shadow-candylips {
+    text-shadow: var(--text-shadow-candylips);
+  }
+
+  .text-shadow-rousseur {
+    text-shadow: var(--text-shadow-rousseur);
+  }
+
+  .text-shadow-eyeliner {
+    text-shadow: var(--text-shadow-eyeliner);
+  }
+
+  .text-shadow-btn-white {
+    text-shadow: var(--text-shadow-btn-white);
+  }
+
+  .text-shadow-btn-black {
+    text-shadow: var(--text-shadow-btn-black);
+  }
+
+  .text-shadow-white-small {
+    text-shadow: var(--text-shadow-white-small);
+  }
+
+  .text-shadow-white-base {
+    text-shadow: var(--text-shadow-white-base);
+  }
+
+  .text-shadow-white-large {
+    text-shadow: var(--text-shadow-white-large);
+  }
+
+  .text-shadow-white-xl {
+    text-shadow: var(--text-shadow-white-xl);
+  }
+
+  .text-shadow-black-base {
+    text-shadow: var(--text-shadow-black-base);
+  }
+
+  .text-shadow-black-large {
+    text-shadow: var(--text-shadow-black-large);
+  }
+}
+
+/* === STYLES DE BASE === */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.mask-gradient-hero {
+  /* Mobile - Masque basique */
+  -webkit-mask: linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0) 0%,
+        rgba(0, 0, 0, 1) 100% 100%
+      )
+      add,
+    radial-gradient(
+        50% 50% at 50% 50%,
+        rgba(0, 0, 0, 1) 0%,
+        rgba(0, 0, 0, 0) 100%
+      )
+      add,
+    linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0) 36.27005912162162%,
+        rgba(0, 0, 0, 1) 100%
+      )
+      add;
+  mask: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 100%) add,
+    radial-gradient(
+        50% 50% at 50% 50%,
+        rgba(0, 0, 0, 1) 0%,
+        rgba(0, 0, 0, 0) 100%
+      )
+      add,
+    linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0) 36.27005912162162%,
+        rgba(0, 0, 0, 1) 100%
+      )
+      add;
+  flex: none;
+  height: 100vh;
+  left: calc(50.00000000000002% - 100% / 2);
+  position: absolute;
+  top: calc(50.00000000000002% - 100vh / 2);
+  width: 100%;
+  z-index: 0;
+}
+
+.special-mask {
+  background: linear-gradient(
+    25deg,
+    #00050d,
+    rgba(0, 5, 13, 0.991) 6.67%,
+    rgba(0, 5, 13, 0.964) 13.33%,
+    rgba(0, 5, 13, 0.918) 20%,
+    rgba(0, 5, 13, 0.853) 26.67%,
+    rgba(0, 5, 13, 0.768) 33.33%,
+    rgba(0, 5, 13, 0.668) 40%,
+    rgba(0, 5, 13, 0.557) 46.67%,
+    rgba(0, 5, 13, 0.443) 53.33%,
+    rgba(0, 5, 13, 0.332) 60%,
+    rgba(0, 5, 13, 0.232) 66.67%,
+    rgba(0, 5, 13, 0.147) 73.33%,
+    rgba(0, 5, 13, 0.082) 80%,
+    rgba(0, 5, 13, 0.036) 86.67%,
+    rgba(0, 5, 13, 0.009) 93.33%,
+    rgba(0, 5, 13, 0)
+  );
+}
+
+
+
+
+/* === STYLES PLATFORM PLAYER  === */
+
+/* Animations keyframes */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Styles Media Chrome (nécessaires, pas convertissables en Tailwind) */
+.notflix-player-wrapper media-controller {
+  --media-primary-color: var(--netflix-white);
+  --media-font-size: 10px;
+  --media-control-hover-background: transparent;
+  --media-control-background: transparent;
+  --media-tooltip-display: none;
+  font-size: var(--media-font-size);
+}
+
+.notflix-player-wrapper media-controller[breakpointmd] {
+  --media-font-size: 12px;
+}
+
+.notflix-player-wrapper media-controller[breakpointlg] {
+  --media-font-size: 14px;
+}
+
+.notflix-player-wrapper media-controller[breakpointxl] {
+  --media-font-size: 16px;
+}
+
+
+
+.notflix-player-wrapper media-time-range,
+.notflix-player-wrapper media-volume-range {
+  --media-range-thumb-background: var(--netflix-red);
+  --media-range-bar-color: var(--netflix-red);
+  --media-range-track-background: gray;
+  --media-range-thumb-height: 1em;
+  --media-range-thumb-width: 1em;
+}
+
+.notflix-player-wrapper media-time-range {
+  --media-time-range-buffered-color: #d3d3d3;
+  --media-range-track-pointer-border-right: 2px solid #fff;
+  --media-range-track-height: 0.30em;
+  --media-preview-border-radius: 0;
+  --media-preview-background: var(--netflix-panel);
+  --media-preview-thumbnail-box-shadow: rgba(0, 0, 0, 0.8) 0px 0px 1em;
+  --media-preview-time-padding: 0.5em 9px;
+  --media-box-margin: 0 0 0.8em;
+}
+
+.notflix-player-wrapper media-time-range:hover {
+  --media-range-track-height: 0.4em;
+}
+
+.notflix-player-wrapper media-control-bar *:hover {
+  --media-button-icon-transform: scale(1);
+  --media-button-icon-transition: transform 0.15s;
+}
+
+.notflix-player-wrapper [role='button'] {
+  --media-button-icon-height: 3.3em;
+}
+
+.notflix-player-wrapper media-volume-range {
+  --media-range-track-height: 0.5em;
+  --media-range-padding: 1em;
+  --media-control-background: var(--netflix-panel);
+  --media-control-hover-background: var(--netflix-panel);
+}
+
+/* Scrollbar personnalisée */
+.netflix-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.netflix-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+.netflix-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+}
+
+.netflix-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
